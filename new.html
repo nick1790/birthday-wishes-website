@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* Prevents scrollbars from the balloons and confetti */
+            transition: background-color 2s ease-in-out; /* For dynamic background */
+        }
+
+        .font-pacifico {
+            font-family: 'Pacifico', cursive;
+        }
+        
+        /* --- Balloon Animation --- */
+        .balloon {
+            width: 70px;
+            height: 90px;
+            background-color: rgba(255, 99, 71, 0.8);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            bottom: -150px; /* Start below the screen */
+            animation: floatUp 10s infinite linear;
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 20px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(360deg); /* Float all the way to the top */
+                opacity: 0;
+            }
+        }
+
+        /* --- Confetti Animation --- */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--confetti-color);
+            border-radius: 50%;
+            opacity: 0;
+            animation: confettiFall 3s forwards;
+            pointer-events: none; /* Allows clicks to pass through */
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100px) rotateZ(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotateZ(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* --- Cake Styling --- */
+        .cake-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin-top: 40px;
+        }
+        .plate {
+            width: 100%;
+            height: 20px;
+            background-color: #f0f0f0;
+            position: absolute;
+            bottom: 0;
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .cake {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 100px;
+            background: #f9c5d1;
+            background-image: linear-gradient(315deg, #f9c5d1 0%, #9795ef 74%);
+            border-radius: 8px 8px 0 0;
+        }
+        .frosting {
+            position: absolute;
+            top: -15px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: white;
+            border-radius: 50% / 10px;
+        }
+        .frosting::before, .frosting::after {
+            content: '';
+            position: absolute;
+            background: white;
+            width: 15px;
+            height: 30px;
+            border-radius: 50%;
+            top: 5px;
+        }
+        .frosting::before { left: 30px; }
+        .frosting::after { right: 30px; }
+
+        .candle {
+            position: absolute;
+            width: 10px;
+            height: 40px;
+            background: #f7a2d2;
+            top: -55px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px 3px 0 0;
+            cursor: pointer; /* Indicate it's clickable */
+            transition: opacity 0.3s ease-in-out;
+        }
+        .flame {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            background: #ffde7d;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: flicker 1.5s infinite;
+            transition: opacity 0.3s ease-in-out;
+        }
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scaleY(1) scaleX(1); opacity: 1; }
+            50% { transform: translateX(-50%) scaleY(0.95) scaleX(1.05); opacity: 0.9; }
+        }
+
+        /* Hidden message styling */
+        .hidden-message {
+            margin-top: 20px;
+            color: #4CAF50; /* Green color */
+            font-size: 1.2rem;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .hidden-message.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-200 via-pink-200 to-blue-200 min-h-screen flex items-center justify-center p-4">
+
+    <div id="balloon-container"></div>
+    <div id="confetti-container" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9;"></div>
+
+
+    <main class="text-center bg-white/70 backdrop-blur-sm p-6 sm:p-10 rounded-2xl shadow-2xl z-10 max-w-lg w-full">
+        <h1 class="font-pacifico text-5xl sm:text-7xl text-pink-500 drop-shadow-lg">Happy Birthday!</h1>
+        <p class="text-gray-600 mt-4 text-lg">Wishing you a day filled with love, joy, and laughter.</p>
+
+        <div class="flex justify-center">
+            <div class="cake-container">
+                <div class="plate"></div>
+                <div class="cake">
+                    <div class="frosting"></div>
+                    <div class="candle" id="birthday-candle">
+                        <div class="flame" id="candle-flame"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-6">
+            <p class="text-gray-700">May all your dreams and wishes come true. Cheers to another fantastic year of your life!</p>
+            <p id="hidden-message" class="hidden-message">"The best is yet to come!"</p>
+        </div>
+    </main>
+
+    <audio id="birthday-song" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" preload="auto"></audio> <script>
+        // --- Balloon Generation Script ---
+        const balloonContainer = document.getElementById('balloon-container');
+        const balloonColors = [
+            'rgba(255, 99, 71, 0.8)',   // Tomato
+            'rgba(255, 215, 0, 0.8)',   // Gold
+            'rgba(138, 43, 226, 0.8)',  // BlueViolet
+            'rgba(0, 255, 127, 0.8)',   // SpringGreen
+            'rgba(255, 105, 180, 0.8)', // HotPink
+            'rgba(30, 144, 255, 0.8)'   // DodgerBlue
+        ];
+
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+
+            const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+            const size = Math.random() * 20 + 60; // size between 60px and 80px
+            const leftPosition = Math.random() * 100; // position in vw
+            const animationDuration = Math.random() * 8 + 7; // duration between 7s and 15s
+
+            balloon.style.backgroundColor = color;
+            balloon.style.width = `${size}px`;
+            balloon.style.height = `${size * 1.2}px`;
+            balloon.style.left = `${leftPosition}vw`;
+            balloon.style.animationDuration = `${animationDuration}s`;
+            
+            balloon.style.animationDelay = `${Math.random() * 2}s`;
+
+            balloonContainer.appendChild(balloon);
+
+            setTimeout(() => {
+                balloon.remove();
+            }, animationDuration * 1000 + 2000);
+        }
+
+        setInterval(createBalloon, 800);
+
+        // --- Confetti Burst Script ---
+        const confettiContainer = document.getElementById('confetti-container');
+        const confettiColors = ['#f00', '#0f0', '#00f', '#ff0', '#0ff', '#f0f'];
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.setProperty('--confetti-color', confettiColors[Math.floor(Math.random() * confettiColors.length)]);
+            confetti.style.left = `${Math.random() * 100}vw`;
+            confetti.style.animationDelay = `${Math.random() * 0.5}s`; // Stagger the animation
+            confetti.style.animationDuration = `${Math.random() * 2 + 2}s`; // Vary duration
+            confettiContainer.appendChild(confetti);
+
+            setTimeout(() => {
+                confetti.remove();
+            }, 4000);
+        }
+
+        function burstConfetti(count = 50) {
+            for (let i = 0; i < count; i++) {
+                createConfetti();
+            }
+        }
+
+        // Burst confetti when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            burstConfetti();
+            // Play a subtle birthday song if available
+            const birthdaySong = document.getElementById('birthday-song');
+            if (birthdaySong) {
+                birthdaySong.volume = 0.3; // Set volume low
+                // birthdaySong.play().catch(e => console.log("Audio play prevented:", e)); // Autoplay might be blocked by browsers
+            }
+        });
+
+        // --- Interactive Candle Script ---
+        const candleFlame = document.getElementById('candle-flame');
+        const birthdayCandle = document.getElementById('birthday-candle');
+        const hiddenMessage = document.getElementById('hidden-message');
+        let flameOn = true;
+
+        birthdayCandle.addEventListener('click', () => {
+            if (flameOn) {
+                candleFlame.style.opacity = '0';
+                setTimeout(() => {
+                    hiddenMessage.classList.add('show');
+                }, 500); // Show message after flame "extinguishes"
+                flameOn = false;
+            } else {
+                candleFlame.style.opacity = '1';
+                hiddenMessage.classList.remove('show');
+                flameOn = true;
+            }
+        });
+
+        // --- Dynamic Background Color Shift ---
+        const body = document.body;
+        const backgroundGradients = [
+            'from-purple-200 via-pink-200 to-blue-200',
+            'from-green-200 via-yellow-200 to-orange-200',
+            'from-red-200 via-purple-200 to-indigo-200'
+        ];
+        let currentGradientIndex = 0;
+
+        function changeBackgroundGradient() {
+            body.classList.remove(...backgroundGradients); // Remove all existing gradients
+            currentGradientIndex = (currentGradientIndex + 1) % backgroundGradients.length;
+            body.classList.add(backgroundGradients[currentGradientIndex]);
+        }
+
+        setInterval(changeBackgroundGradient, 10000); // Change every 10 seconds
+    </script>
+</body>
+</html>
